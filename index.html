@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Ciudadano - Contaminación y Alerta Ambiental</title>
+    <style>
+        /* Estilos Generales - Paleta Ecológica Clara, Natural y Moderna (Sin azul, sin gris) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9f4; /* Fondo verde/blanco botánico muy suave */
+            color: #2c3e2b; /* Texto verde oliva muy oscuro para excelente lectura */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        /* Contenedor de la Tarjeta Principal */
+        .container {
+            background-color: #ffffff; /* Bloque blanco limpio */
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(180, 210, 185, 0.25);
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-top: 8px solid #a3b899; /* Borde superior verde salvia pastel */
+            position: relative;
+        }
+
+        /* Botón de Regresar al inicio */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            color: #87a96b; /* Color verde hoja suave */
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            transition: color 0.2s;
+        }
+
+        .btn-back:hover {
+            color: #d4a373; /* Cambia a un tono tierra/arena al pasar el mouse */
+        }
+
+        .btn-back svg {
+            margin-right: 6px;
+            fill: currentColor;
+        }
+
+        /* Títulos y Subtítulos */
+        h1 {
+            color: #3b5336; /* Verde bosque elegante */
+            margin-bottom: 12px;
+            font-size: 26px;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: #556b2f; /* Verde oliva complementario */
+            margin-bottom: 35px;
+            font-size: 15px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* Grupos del Formulario */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #465c42;
+            font-size: 14px;
+        }
+
+        /* Elementos de Entrada Ovalados */
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2ece9; /* Borde verde pálido suave */
+            border-radius: 20px; /* Estilo ovalado y suave */
+            font-size: 15px;
+            background-color: #fbfdfc;
+            color: #2c3e2b;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #a3b899; /* Cambia a verde salvia al enfocar */
+            box-shadow: 0 0 0 3px rgba(163, 184, 153, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+            border-radius: 16px;
+        }
+
+        /* Botón de Enviar (Degradado Verde Oliva / Tierra Pastel) */
+        .btn-submit {
+            background: linear-gradient(to right, #a3b899, #b8cba8);
+            color: #ffffff;
+            border: none;
+            padding: 16px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(163, 184, 153, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.01);
+            box-shadow: 0 6px 16px rgba(163, 184, 153, 0.4);
+        }
+
+        /* Aviso Inferior */
+        .confidential-notice {
+            background-color: #f1f6f0; /* Fondo verde muy tierno */
+            border: 1px solid #e2ece9;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #556b2f;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">
+            <svg width="14" height="14" viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+            </svg>
+            Volver al inicio
+        </a>
+
+        <h1>Portal de Reporte Ciudadano Ambiental</h1>
+        <p class="subtitle">Ayúdanos a proteger el ecosistema. Si has detectado focos de contaminación, vertidos ilegales o daños al medio ambiente en tu comunidad, regístralo aquí de forma confidencial.</p>
+
+        <form id="form-contacto-contaminacion">
+            <div class="form-group">
+                <label for="name">Nombre del Reportante (Puedes dejarlo anónimo si lo prefieres)</label>
+                <input type="text" id="name" name="name" placeholder="Tu nombre o anónimo">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo Electrónico para Seguimiento</label>
+                <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pollution-type">¿Qué tipo de contaminación deseas reportar?</label>
+                <select id="pollution-type" name="pollution-type" required>
+                    <option value="" disabled selected>Selecciona una categoría</option>
+                    <option value="aire">Contaminación del Aire (Humo, emisiones industriales, malos olores)</option>
+                    <option value="agua">Contaminación del Agua (Vertidos en ríos, lagos o drenajes abiertos)</option>
+                    <option value="suelo">Contaminación del Suelo (Acumulación de basura masiva, desechos tóxicos)</option>
+                    <option value="acustica">Contaminación Acústica (Ruido excesivo comercial o industrial)</option>
+                    <option value="flora-fauna">Daño a la Flora y Fauna (Tala inmoderada, afectación a ecosistemas)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Ubicación o Referencia del Incidente</label>
+                <input type="text" id="location" name="location" placeholder="Calle, colonia, municipio o coordenadas aproximadas" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Descripción detallada de la situación ambiental</label>
+                <textarea id="message" name="message" placeholder="Describe lo que sucede, horarios en los que ocurre o cualquier detalle que ayude a la inspección ambiental..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar Reporte Ambiental</button>
+        </form>
+
+        <div id="mensaje-reporte-exito" style="display: none; text-align: center; margin-top: 20px; padding: 20px; background-color: #f1f6f0; border: 2px solid #a3b899; border-radius: 16px;">
+            <h3 style="color: #3b5336; font-weight: bold;">¡Tu reporte ha sido registrado con éxito!</h3>
+            <p style="color: #556b2f; font-size: 14px; margin-top: 8px;">Gracias por tu compromiso con el planeta. Hemos recibido los datos y se canalizarán al área de inspección ambiental correspondiente para validar las acciones necesarias.</p>
+        </div>
+
+        <div class="confidential-notice">
+            <strong>COMPROMISO DE CONFIDENCIALIDAD:</strong> La información recopilada se utilizará exclusivamente para la atención ciudadana del reporte. Tus datos personales están resguardados por normativas de protección de identidad.
+        </div>
+    </div>
+
+    <script>
+        // Controla el envío para ocultar el formulario de forma limpia y mostrar la tarjeta de éxito directamente
+        document.getElementById('form-contacto-contaminacion').addEventListener('submit', function(event) {
+            event.preventDefault(); // Detiene la recarga automática de la página
+            this.style.display = 'none'; // Oculta todos los campos de entrada suavemente
+            document.getElementById('mensaje-reporte-exito').style.display = 'block'; // Activa la visualización del bloque de éxito
+        });
+    </script>
+</body>
+</html>
